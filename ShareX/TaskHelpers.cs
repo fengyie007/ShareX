@@ -2567,7 +2567,22 @@ namespace ShareX
 
                 if (results != null)
                 {
-                    return results.Where(x => x != null && !string.IsNullOrEmpty(x.Text)).Select(x => x.Text).ToArray();
+                    return results.Where(x => x != null && !string.IsNullOrEmpty(x.Text)).
+                        Select(x =>
+                        {
+                            if (x.ResultMetadata != null &&
+                                x.ResultMetadata.TryGetValue(ResultMetadataType.BYTE_SEGMENTS, out object value) &&
+                                value is IList<byte[]> segments && segments.Count > 0)
+                            {
+                                using MemoryStream ms = new MemoryStream();
+                                foreach (byte[] segment in segments)
+                                {
+                                    ms.Write(segment, 0, segment.Length);
+                                }
+                                return BrotliQRDecoder.Decode(ms.ToArray()) ?? x.Text;
+                            }
+                            return x.Text;
+                        }).ToArray();
                 }
             }
             catch (Exception e)
