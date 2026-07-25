@@ -36,7 +36,9 @@
             this.pbQRCode = new ShareX.HelpersLib.MyPictureBox();
             this.lblQRCode = new System.Windows.Forms.Label();
             this.lblText = new System.Windows.Forms.Label();
+            this.lblTextLength = new System.Windows.Forms.Label();
             this.btnCopyImage = new System.Windows.Forms.Button();
+            this.btnCopyText = new System.Windows.Forms.Button();
             this.btnSaveImage = new System.Windows.Forms.Button();
             this.btnUploadImage = new System.Windows.Forms.Button();
             this.btnScanScreen = new System.Windows.Forms.Button();
@@ -96,12 +98,24 @@
             resources.ApplyResources(this.lblText, "lblText");
             this.lblText.Name = "lblText";
             // 
+            // lblTextLength
+            // 
+            resources.ApplyResources(this.lblTextLength, "lblTextLength");
+            this.lblTextLength.Name = "lblTextLength";
+            // 
             // btnCopyImage
             // 
             resources.ApplyResources(this.btnCopyImage, "btnCopyImage");
             this.btnCopyImage.Name = "btnCopyImage";
             this.btnCopyImage.UseVisualStyleBackColor = true;
             this.btnCopyImage.Click += new System.EventHandler(this.btnCopyImage_Click);
+            // 
+            // btnCopyText
+            // 
+            resources.ApplyResources(this.btnCopyText, "btnCopyText");
+            this.btnCopyText.Name = "btnCopyText";
+            this.btnCopyText.UseVisualStyleBackColor = true;
+            this.btnCopyText.Click += new System.EventHandler(this.btnCopyText_Click);
             // 
             // btnSaveImage
             // 
@@ -156,6 +170,8 @@
             this.Controls.Add(this.lblQRCodeSize);
             this.Controls.Add(this.nudQRCodeSize);
             this.Controls.Add(this.txtText);
+            this.Controls.Add(this.btnCopyText);
+            this.Controls.Add(this.lblTextLength);
             this.Name = "QRCodeForm";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.Shown += new System.EventHandler(this.QRCodeForm_Shown);
@@ -175,7 +191,9 @@
         private System.Windows.Forms.Label lblQRCodeSizeHint;
         private System.Windows.Forms.Label lblQRCode;
         private System.Windows.Forms.Label lblText;
+        private System.Windows.Forms.Label lblTextLength;
         private System.Windows.Forms.Button btnCopyImage;
+        private System.Windows.Forms.Button btnCopyText;
         private System.Windows.Forms.Button btnSaveImage;
         private System.Windows.Forms.Button btnUploadImage;
         private System.Windows.Forms.Button btnScanScreen;

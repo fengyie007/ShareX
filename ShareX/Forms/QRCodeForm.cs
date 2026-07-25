@@ -64,8 +64,10 @@ namespace ShareX
 
             if (!string.IsNullOrEmpty(text))
             {
-                txtText.Text = text;
+                txtText.Text = text.ReplaceNewLines();
             }
+
+            UpdateTextLength();
         }
 
         public static QRCodeForm GenerateQRCodeFromClipboard()
@@ -119,7 +121,7 @@ namespace ShareX
             {
                 ClearQRCode();
 
-                if (!string.IsNullOrEmpty(text))
+                if (!string.IsNullOrEmpty(text) && TaskHelpers.CheckQRCodeContent(text))
                 {
                     int size;
 
@@ -136,10 +138,18 @@ namespace ShareX
 
                     Image qrCode = TaskHelpers.GenerateQRCode(text, size);
 
-                    pbQRCode.PictureBoxBackColor = Color.White;
-                    pbQRCode.LoadImage(qrCode);
+                    if (qrCode != null)
+                    {
+                        pbQRCode.PictureBoxBackColor = Color.White;
+                        pbQRCode.LoadImage(qrCode);
+                    }
                 }
             }
+        }
+
+        private void UpdateTextLength()
+        {
+            lblTextLength.Text = "Length: " + txtText.Text.Length;
         }
 
         private void ScanImage(Bitmap bmp)
@@ -155,7 +165,8 @@ namespace ShareX
                     output = string.Join(Environment.NewLine + Environment.NewLine, results);
                 }
 
-                txtText.Text = output;
+                txtText.Text = output.ReplaceNewLines();
+                UpdateTextLength();
             }
         }
 
@@ -241,6 +252,7 @@ namespace ShareX
         private void txtText_TextChanged(object sender, EventArgs e)
         {
             GenerateQRCode(txtText.Text);
+            UpdateTextLength();
         }
 
         private void nudQRCodeSize_ValueChanged(object sender, EventArgs e)
@@ -253,6 +265,14 @@ namespace ShareX
             if (pbQRCode.Image != null)
             {
                 ClipboardHelpers.CopyImage(pbQRCode.Image);
+            }
+        }
+
+        private void btnCopyText_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtText.Text))
+            {
+                ClipboardHelpers.CopyText(txtText.Text);
             }
         }
 

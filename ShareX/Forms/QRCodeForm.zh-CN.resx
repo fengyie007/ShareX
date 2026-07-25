@@ -147,4 +147,7 @@
   <data name="btnScanImageFile.Text" xml:space="preserve">
     <value>扫描图片文件...</value>
   </data>
+  <data name="btnCopyText.Text" xml:space="preserve">
+    <value>复制文本</value>
+  </data>
 </root>
