@@ -271,6 +271,9 @@ namespace ShareX
         [STAThread]
         private static void Main(string[] args)
         {
+            // .NET does not include legacy code page encodings by default; ZXing needs Shift_JIS when it picks QR Kanji mode for CJK-only text
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
             StartupWork();
 
             StartTimer = Stopwatch.StartNew();
