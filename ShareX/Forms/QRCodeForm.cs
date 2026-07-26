@@ -152,6 +152,12 @@ namespace ShareX
             }
         }
 
+        private void UpdateTextBoxLayout()
+        {
+            // Bottom-anchored height distorts under high DPI on localized forms; size txtText in code so its bottom edge stays just above the copy button
+            txtText.Height = btnCopyText.Top - txtText.Top - LogicalToDeviceUnits(8);
+        }
+
         private void SetText(string text)
         {
             // originalText 保留原始换行符(如 LF);文本框仅显示 CRLF 归一化副本
@@ -254,11 +260,15 @@ namespace ShareX
 
             txtText.SetWatermark(Resources.QRCodeForm_InputTextToEncode);
 
+            UpdateTextBoxLayout();
+
             GenerateQRCode(originalText);
         }
 
         private void QRCodeForm_Resize(object sender, EventArgs e)
         {
+            UpdateTextBoxLayout();
+
             if (nudQRCodeSize.Value == 0)
             {
                 GenerateQRCode(originalText);

@@ -34,5 +34,11 @@
 - Fixed by `Encoding.RegisterProvider(CodePagesEncodingProvider.Instance)` at the top of `Program.Main` (in the .NET 9 shared framework, no extra package needed); also benefits decoding Kanji-mode QR codes
 
 
+### 7. txtText height taken over by code (2026-07-26)
+- Configured Size (552x204) rendered nearly square: with a Bottom anchor, WinForms preserves the design-time bottom margin (607-88-204=315), and under high DPI on localized forms that margin isn't scaled proportionally, inflating the height
+- Removed `Bottom` from `txtText.Anchor` (now `Top, Left`); `UpdateTextBoxLayout()` sets the height at runtime from Shown/Resize: bottom edge = 8 logical units above `btnCopyText.Top`
+- Tuning rules now: width = first number of `txtText.Size` in resx (x design scale); height in resx is ignored at runtime
+
+
 ## build
 dotnet publish -c Release -r win-x64 --self-contained false ShareX\ShareX.csproj
