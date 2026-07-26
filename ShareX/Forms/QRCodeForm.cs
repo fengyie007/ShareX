@@ -56,15 +56,20 @@ namespace ShareX
         }
 
         private bool isReady;
+        private string originalText = "";
+        private bool isSettingText;
 
         public QRCodeForm(string text = null)
         {
             InitializeComponent();
             ShareXResources.ApplyTheme(this, true);
 
+            lblTextLength.AutoSize = true;
+            lblTextLength.BringToFront();
+
             if (!string.IsNullOrEmpty(text))
             {
-                txtText.Text = text.ReplaceNewLines();
+                SetText(text);
             }
 
             UpdateTextLength();
@@ -147,9 +152,20 @@ namespace ShareX
             }
         }
 
+        private void SetText(string text)
+        {
+            // originalText 保留原始换行符(如 LF);文本框仅显示 CRLF 归一化副本
+            originalText = text ?? "";
+            isSettingText = true;
+            txtText.Text = originalText.ReplaceNewLines();
+            isSettingText = false;
+        }
+
         private void UpdateTextLength()
         {
-            lblTextLength.Text = "Length: " + txtText.Text.Length;
+            lblTextLength.Text = "Length: " + originalText.Length;
+            lblTextLength.Top = lblText.Top;
+            lblTextLength.Left = txtText.Right - lblTextLength.Width;
         }
 
         private void ScanImage(Bitmap bmp)
@@ -165,7 +181,7 @@ namespace ShareX
                     output = string.Join(Environment.NewLine + Environment.NewLine, results);
                 }
 
-                txtText.Text = output.ReplaceNewLines();
+                SetText(output);
                 UpdateTextLength();
             }
         }
@@ -238,26 +254,31 @@ namespace ShareX
 
             txtText.SetWatermark(Resources.QRCodeForm_InputTextToEncode);
 
-            GenerateQRCode(txtText.Text);
+            GenerateQRCode(originalText);
         }
 
         private void QRCodeForm_Resize(object sender, EventArgs e)
         {
             if (nudQRCodeSize.Value == 0)
             {
-                GenerateQRCode(txtText.Text);
+                GenerateQRCode(originalText);
             }
         }
 
         private void txtText_TextChanged(object sender, EventArgs e)
         {
-            GenerateQRCode(txtText.Text);
+            if (!isSettingText)
+            {
+                originalText = txtText.Text;
+            }
+
+            GenerateQRCode(originalText);
             UpdateTextLength();
         }
 
         private void nudQRCodeSize_ValueChanged(object sender, EventArgs e)
         {
-            GenerateQRCode(txtText.Text);
+            GenerateQRCode(originalText);
         }
 
         private void btnCopyImage_Click(object sender, EventArgs e)
@@ -270,15 +291,15 @@ namespace ShareX
 
         private void btnCopyText_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtText.Text))
+            if (!string.IsNullOrEmpty(originalText))
             {
-                ClipboardHelpers.CopyText(txtText.Text);
+                ClipboardHelpers.CopyText(originalText);
             }
         }
 
         private void btnSaveImage_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtText.Text))
+            if (!string.IsNullOrEmpty(originalText))
             {
                 using (SaveFileDialog sfd = new SaveFileDialog())
                 {
@@ -302,7 +323,7 @@ namespace ShareX
                                     CharacterSet = "UTF-8"
                                 }
                             };
-                            SvgRenderer.SvgImage svgImage = writer.Write(txtText.Text);
+                            SvgRenderer.SvgImage svgImage = writer.Write(originalText);
                             File.WriteAllText(filePath, svgImage.Content, Encoding.UTF8);
                         }
                         else
