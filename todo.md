@@ -40,5 +40,11 @@
 - Tuning rules now: width = first number of `txtText.Size` in resx (x design scale); height in resx is ignored at runtime
 
 
+### 8. Auto-close-after-copy checkbox (2026-07-26)
+- New `cbCloseAfterCopy` checkbox right of `btnCopyText` (Location 184,560, Size 220x32, Anchor `Bottom, Left`), text "Auto close after copy" / zh-CN "复制后自动关闭"
+- When checked, `btnCopyText_Click` calls `Close()` right after copying the text
+- State persisted in `ApplicationConfig.QRCodeFormAutoCloseAfterCopy`; restored in the constructor, saved on `CheckedChanged` via `SettingManager.SaveApplicationConfigAsync()` (guarded by `isReady` so init doesn't write)
+
+
 ## build
 dotnet publish -c Release -r win-x64 --self-contained false ShareX\ShareX.csproj

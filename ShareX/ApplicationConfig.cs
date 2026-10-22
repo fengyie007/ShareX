@@ -79,6 +79,12 @@ namespace ShareX
 
         #endregion General
 
+        #region QR code
+
+        public bool QRCodeFormAutoCloseAfterCopy = false;
+
+        #endregion QR code
+
         #region Theme
 
         public List<ShareXTheme> Themes = ShareXTheme.GetDefaultThemes();

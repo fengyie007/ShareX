@@ -150,4 +150,7 @@
   <data name="btnCopyText.Text" xml:space="preserve">
     <value>复制文本</value>
   </data>
+  <data name="cbCloseAfterCopy.Text" xml:space="preserve">
+    <value>复制后自动关闭</value>
+  </data>
 </root>

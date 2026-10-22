@@ -17,6 +17,12 @@ ShareX 的个人 fork(origin: fengyie007/ShareX),历史从 21.0.0 开始。日�
   dotnet build --no-restore --configuration Debug -p:Platform=x64 --self-contained true /m:1 ShareX.sln
   ```
 
+- 发布构建命令(Release,依赖框架自包含关闭):
+
+  ```
+  dotnet publish -c Release -r win-x64 --self-contained false ShareX\ShareX.csproj
+  ```
+
 ## 结构要点
 
 - 版本号在 `Directory.build.props` 的 `<Version>`;NuGet 包版本集中在 `Directory.Packages.props`——csproj 里的 `PackageReference` 不写 `Version` 属性。

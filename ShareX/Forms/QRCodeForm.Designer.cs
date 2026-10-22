@@ -39,6 +39,7 @@
             this.lblTextLength = new System.Windows.Forms.Label();
             this.btnCopyImage = new System.Windows.Forms.Button();
             this.btnCopyText = new System.Windows.Forms.Button();
+            this.cbCloseAfterCopy = new System.Windows.Forms.CheckBox();
             this.btnSaveImage = new System.Windows.Forms.Button();
             this.btnUploadImage = new System.Windows.Forms.Button();
             this.btnScanScreen = new System.Windows.Forms.Button();
@@ -117,6 +118,13 @@
             this.btnCopyText.UseVisualStyleBackColor = true;
             this.btnCopyText.Click += new System.EventHandler(this.btnCopyText_Click);
             // 
+            // cbCloseAfterCopy
+            // 
+            resources.ApplyResources(this.cbCloseAfterCopy, "cbCloseAfterCopy");
+            this.cbCloseAfterCopy.Name = "cbCloseAfterCopy";
+            this.cbCloseAfterCopy.UseVisualStyleBackColor = true;
+            this.cbCloseAfterCopy.CheckedChanged += new System.EventHandler(this.cbCloseAfterCopy_CheckedChanged);
+            // 
             // btnSaveImage
             // 
             resources.ApplyResources(this.btnSaveImage, "btnSaveImage");
@@ -171,6 +179,7 @@
             this.Controls.Add(this.nudQRCodeSize);
             this.Controls.Add(this.txtText);
             this.Controls.Add(this.btnCopyText);
+            this.Controls.Add(this.cbCloseAfterCopy);
             this.Controls.Add(this.lblTextLength);
             this.Name = "QRCodeForm";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
@@ -194,6 +203,7 @@
         private System.Windows.Forms.Label lblTextLength;
         private System.Windows.Forms.Button btnCopyImage;
         private System.Windows.Forms.Button btnCopyText;
+        private System.Windows.Forms.CheckBox cbCloseAfterCopy;
         private System.Windows.Forms.Button btnSaveImage;
         private System.Windows.Forms.Button btnUploadImage;
         private System.Windows.Forms.Button btnScanScreen;

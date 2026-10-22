@@ -67,6 +67,8 @@ namespace ShareX
             lblTextLength.AutoSize = true;
             lblTextLength.BringToFront();
 
+            cbCloseAfterCopy.Checked = Program.Settings.QRCodeFormAutoCloseAfterCopy;
+
             if (!string.IsNullOrEmpty(text))
             {
                 SetText(text);
@@ -304,6 +306,20 @@ namespace ShareX
             if (!string.IsNullOrEmpty(originalText))
             {
                 ClipboardHelpers.CopyText(originalText);
+
+                if (cbCloseAfterCopy.Checked)
+                {
+                    Close();
+                }
+            }
+        }
+
+        private void cbCloseAfterCopy_CheckedChanged(object sender, EventArgs e)
+        {
+            if (isReady)
+            {
+                Program.Settings.QRCodeFormAutoCloseAfterCopy = cbCloseAfterCopy.Checked;
+                SettingManager.SaveApplicationConfigAsync();
             }
         }
 
